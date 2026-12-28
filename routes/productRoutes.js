@@ -5,7 +5,6 @@ import {
   createProduct,
   updateProduct,
   deleteProduct,
-  uploadProductImages,
   deleteProductImage,
 } from "../controllers/productController.js";
 import { validateProduct } from "../validators/productValidator.js";
@@ -17,15 +16,14 @@ const router = express.Router();
 router
   .route("/")
   .get(getProducts)
-  .post(protectAdmin, validateProduct, createProduct);
+  .post(protectAdmin, uploadImages, validateProduct, createProduct);
 
 router
   .route("/:id")
   .get(getProductById)
-  .put(protectAdmin, validateProduct, updateProduct)
+  .put(protectAdmin, uploadImages, validateProduct, updateProduct)
   .delete(protectAdmin, deleteProduct);
 
-router.post("/:id/images", protectAdmin, uploadImages, uploadProductImages);
 router.delete("/:id/images/:publicId", protectAdmin, deleteProductImage);
 
 export default router;

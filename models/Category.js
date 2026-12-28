@@ -19,6 +19,21 @@ const categorySchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
+    image: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
+    customFields: {
+      type: [
+        {
+          name: { type: String, required: true, trim: true },
+          label: { type: String, trim: true },
+          type: { type: String, default: "text" },
+          options: { type: [String], default: [] },
+        },
+      ],
+      default: [],
+    },
     isActive: {
       type: Boolean,
       default: true,

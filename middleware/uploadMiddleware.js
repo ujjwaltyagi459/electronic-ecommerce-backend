@@ -23,3 +23,12 @@ export const uploadImages = multer({
     files: 10,
   },
 }).array("images", 10);
+
+export const uploadSingleImage = multer({
+  storage,
+  fileFilter,
+  limits: {
+    fileSize: MAX_FILE_SIZE,
+    files: 1,
+  },
+}).single("image");

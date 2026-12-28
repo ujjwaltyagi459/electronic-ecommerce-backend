@@ -149,16 +149,31 @@ export const createProduct = async (req, res, next) => {
       return res.status(409).json({ status: "error", message: "Product with this SKU already exists" });
     }
 
+    let productImages = Array.isArray(images) ? images : [];
+    if (req.files && req.files.length > 0) {
+      if (!isCloudinaryConfigured()) {
+        return res.status(500).json({
+          status: "error",
+          message: "Cloudinary credentials are not configured on the server",
+        });
+      }
+      const uploaded = await Promise.all(
+        req.files.map((file) => uploadBufferToCloudinary(file.buffer, "ecommerce/products"))
+      );
+      productImages = [...productImages, ...uploaded];
+    }
+
     const product = await Product.create({
       name,
       description,
       category,
       price,
       salePrice,
-      images,
+      images: productImages,
       SKU,
       stock,
       status,
+      isFeatured: req.body.isFeatured,
       attributes: attributes || {},
     });
 
@@ -204,6 +219,19 @@ export const updateProduct = async (req, res, next) => {
       if (req.body[field] !== undefined) {
         product[field] = req.body[field];
       }
+    }
+
+    if (req.files && req.files.length > 0) {
+      if (!isCloudinaryConfigured()) {
+        return res.status(500).json({
+          status: "error",
+          message: "Cloudinary credentials are not configured on the server",
+        });
+      }
+      const uploaded = await Promise.all(
+        req.files.map((file) => uploadBufferToCloudinary(file.buffer, "ecommerce/products"))
+      );
+      product.images.push(...uploaded);
     }
 
     if (req.body.category !== undefined) {

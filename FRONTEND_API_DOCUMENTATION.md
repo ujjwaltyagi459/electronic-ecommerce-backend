@@ -94,11 +94,12 @@ All endpoints return JSON in a consistent envelope:
 
 ---
 
-## 4. Categories (`/api/v1/categories`) (5)
+## 4. Categories (`/api/v1/categories`) (6)
 - `GET /api/v1/categories` (Public, optional `?isActive=true`)
 - `GET /api/v1/categories/:id` (Public, accepts ObjectId or slug)
-- `POST /api/v1/categories` (Admin) — Body: `{ "name": "Electronics", "description": "..." }`
-- `PUT /api/v1/categories/:id` (Admin)
+- `GET /api/v1/categories/:id/fields` (Public — returns `customFields` for the selected category)
+- `POST /api/v1/categories` (Admin — supports `application/json` or `multipart/form-data` with optional `image` file + `customFields` JSON array)
+- `PUT /api/v1/categories/:id` (Admin — supports `application/json` or `multipart/form-data` with optional `image` file + `customFields` JSON array)
 - `DELETE /api/v1/categories/:id` (Admin)
 
 ---
@@ -107,8 +108,8 @@ All endpoints return JSON in a consistent envelope:
 - `GET /api/v1/products` (Public — returns `status: "active"` only)
   - Query: `page`, `limit`, `search`, `category` (ObjectId/slug/name), `minPrice`, `maxPrice`, `featured=true`, `sort` (`latest`, `bestselling`, `price`, `-price`, `-createdAt`)
 - `GET /api/v1/products/:id` (Public — returns `status: "active"` only)
-- `POST /api/v1/products` (Admin) — Body: `{ "name", "description", "category", "price", "salePrice", "images", "SKU", "stock", "status", "isFeatured", "attributes": {} }`
-- `PUT /api/v1/products/:id` (Admin)
+- `POST /api/v1/products` (Admin — supports `application/json` or `multipart/form-data` with multiple `images` files uploaded directly to Cloudinary, plus optional/custom `attributes` JSON)
+- `PUT /api/v1/products/:id` (Admin — supports `application/json` or `multipart/form-data` with multiple `images` files)
 - `DELETE /api/v1/products/:id` (Admin)
 - `POST /api/v1/products/:id/images` (Admin — `multipart/form-data`, field `images`, max 10 files, 5MB each, JPEG/PNG/WEBP/GIF)
 - `DELETE /api/v1/products/:id/images/:publicId` (Admin — URL-encode `publicId`)

@@ -3,6 +3,39 @@ import mongoose from "mongoose";
 const ALLOWED_STATUSES = ["active", "inactive", "out_of_stock"];
 
 export const validateProduct = (req, res, next) => {
+  // Normalize multipart/form-data string fields
+  for (const numField of ["price", "salePrice", "stock"]) {
+    if (typeof req.body[numField] === "string" && req.body[numField].trim() !== "") {
+      const parsed = Number(req.body[numField]);
+      if (!Number.isNaN(parsed)) req.body[numField] = parsed;
+    } else if (req.body[numField] === "") {
+      delete req.body[numField];
+    }
+  }
+
+  if (typeof req.body.isFeatured === "string") {
+    if (req.body.isFeatured === "true") req.body.isFeatured = true;
+    else if (req.body.isFeatured === "false") req.body.isFeatured = false;
+  }
+
+  for (const jsonField of ["attributes", "images"]) {
+    if (typeof req.body[jsonField] === "string") {
+      if (req.body[jsonField].trim() === "") {
+        delete req.body[jsonField];
+      } else {
+        try {
+          req.body[jsonField] = JSON.parse(req.body[jsonField]);
+        } catch {
+          return res.status(400).json({
+            status: "error",
+            message: "Validation failed",
+            errors: [`${jsonField} must be valid JSON.`],
+          });
+        }
+      }
+    }
+  }
+
   const {
     name,
     description,
