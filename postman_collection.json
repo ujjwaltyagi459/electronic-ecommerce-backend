@@ -1,0 +1,142 @@
+{
+  "info": {
+    "name": "Electronic Ecommerce API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "customerToken", "value": "" },
+    { "key": "customerRefreshToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "adminRefreshToken", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "productId", "value": "" },
+    { "key": "addressId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } }
+      ]
+    },
+    {
+      "name": "Customer Auth",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/register" } },
+        { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"john@example.com\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/login" } },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } },
+        { "name": "Refresh Token", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{customerRefreshToken}}\"}" }, "url": "{{baseUrl}}/auth/refresh-token" } },
+        { "name": "Get Profile", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/auth/profile" } },
+        { "name": "Update Profile", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"John Updated\"}" }, "url": "{{baseUrl}}/auth/profile" } },
+        { "name": "Change Password", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"currentPassword\":\"Password123!\",\"newPassword\":\"NewPassword123!\"}" }, "url": "{{baseUrl}}/auth/change-password" } }
+      ]
+    },
+    {
+      "name": "Admin Auth",
+      "item": [
+        { "name": "Admin Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"admin@example.com\",\"password\":\"\"}" }, "url": "{{baseUrl}}/admin/auth/login" } },
+        { "name": "Admin Logout", "request": { "method": "POST", "url": "{{baseUrl}}/admin/auth/logout" } },
+        { "name": "Admin Refresh Token", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{adminRefreshToken}}\"}" }, "url": "{{baseUrl}}/admin/auth/refresh-token" } },
+        { "name": "Admin Profile", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/admin/auth/profile" } }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "Get Category", "request": { "method": "GET", "url": "{{baseUrl}}/categories/{{categoryId}}" } },
+        { "name": "Create Category (Admin)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Electronics\"}" }, "url": "{{baseUrl}}/categories" } },
+        { "name": "Update Category (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"description\":\"Updated\"}" }, "url": "{{baseUrl}}/categories/{{categoryId}}" } },
+        { "name": "Delete Category (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/categories/{{categoryId}}" } }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List Products", "request": { "method": "GET", "url": "{{baseUrl}}/products?page=1&limit=10" } },
+        { "name": "Get Product", "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}" } },
+        { "name": "Create Product (Admin)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Smart TV\",\"description\":\"4K TV\",\"category\":\"{{categoryId}}\",\"price\":49999,\"SKU\":\"ELEC-TV-01\",\"stock\":10,\"attributes\":{}}" }, "url": "{{baseUrl}}/products" } },
+        { "name": "Update Product (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"price\":47999}" }, "url": "{{baseUrl}}/products/{{productId}}" } },
+        { "name": "Delete Product (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/products/{{productId}}" } },
+        { "name": "Upload Product Images (Admin)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "body": { "mode": "formdata", "formdata": [{ "key": "images", "type": "file", "src": [] }] }, "url": "{{baseUrl}}/products/{{productId}}/images" } },
+        { "name": "Delete Product Image (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/products/{{productId}}/images/ecommerce%2Fproducts%2Fsample" } }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        { "name": "Get Cart", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/cart" } },
+        { "name": "Add to Cart", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"productId\":\"{{productId}}\",\"quantity\":1}" }, "url": "{{baseUrl}}/cart" } },
+        { "name": "Update Cart Item", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"quantity\":2}" }, "url": "{{baseUrl}}/cart/{{productId}}" } },
+        { "name": "Remove Cart Item", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/cart/{{productId}}" } },
+        { "name": "Clear Cart", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/cart" } }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "item": [
+        { "name": "Get Wishlist", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/wishlist" } },
+        { "name": "Add to Wishlist", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"productId\":\"{{productId}}\"}" }, "url": "{{baseUrl}}/wishlist" } },
+        { "name": "Remove from Wishlist", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/wishlist/{{productId}}" } }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "item": [
+        { "name": "List Addresses", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/addresses" } },
+        { "name": "Add Address", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"fullName\":\"John Doe\",\"phone\":\"9876543210\",\"street\":\"123 Main St\",\"city\":\"Mumbai\",\"state\":\"MH\",\"postalCode\":\"400001\",\"country\":\"India\",\"isDefault\":true}" }, "url": "{{baseUrl}}/addresses" } },
+        { "name": "Update Address", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"city\":\"Pune\"}" }, "url": "{{baseUrl}}/addresses/{{addressId}}" } },
+        { "name": "Delete Address", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/addresses/{{addressId}}" } }
+      ]
+    },
+    {
+      "name": "Coupons",
+      "item": [
+        { "name": "Apply Coupon", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"code\":\"SAVE10\",\"orderAmount\":5000}" }, "url": "{{baseUrl}}/coupons/apply" } },
+        { "name": "List Coupons (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/coupons" } },
+        { "name": "Create Coupon (Admin)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"code\":\"SAVE10\",\"discountType\":\"percentage\",\"discountValue\":10,\"expiresAt\":\"2027-12-31T23:59:59.000Z\"}" }, "url": "{{baseUrl}}/coupons" } },
+        { "name": "Update Coupon (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"isActive\":false}" }, "url": "{{baseUrl}}/coupons/{{couponId}}" } },
+        { "name": "Delete Coupon (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/coupons/{{couponId}}" } }
+      ]
+    },
+    {
+      "name": "Orders & Checkout",
+      "item": [
+        { "name": "Checkout Preview", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"addressId\":\"{{addressId}}\"}" }, "url": "{{baseUrl}}/orders/checkout" } },
+        { "name": "Create Order", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"addressId\":\"{{addressId}}\",\"paymentMethod\":\"COD\"}" }, "url": "{{baseUrl}}/orders" } },
+        { "name": "My Orders", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/orders" } },
+        { "name": "Get Order Details", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/orders/{{orderId}}" } },
+        { "name": "Cancel Order", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/orders/{{orderId}}/cancel" } },
+        { "name": "All Orders (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/orders/admin/all" } },
+        { "name": "Update Order Status (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"status\":\"shipped\"}" }, "url": "{{baseUrl}}/orders/admin/{{orderId}}/status" } }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "Create Razorpay Order", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"orderId\":\"{{orderId}}\"}" }, "url": "{{baseUrl}}/payments/razorpay/order" } },
+        { "name": "Verify Razorpay Payment", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"razorpay_order_id\":\"\",\"razorpay_payment_id\":\"\",\"razorpay_signature\":\"\"}" }, "url": "{{baseUrl}}/payments/razorpay/verify" } },
+        { "name": "Mark Razorpay Failed", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"razorpay_order_id\":\"\"}" }, "url": "{{baseUrl}}/payments/razorpay/failed" } },
+        { "name": "Confirm COD Payment", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"orderId\":\"{{orderId}}\"}" }, "url": "{{baseUrl}}/payments/cod" } }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        { "name": "List Product Reviews", "request": { "method": "GET", "url": "{{baseUrl}}/reviews/product/{{productId}}" } },
+        { "name": "Add Review", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"rating\":5,\"comment\":\"Great!\"}" }, "url": "{{baseUrl}}/reviews/product/{{productId}}" } },
+        { "name": "Update Review", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"rating\":4}" }, "url": "{{baseUrl}}/reviews/{{reviewId}}" } },
+        { "name": "Delete Review", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/reviews/{{reviewId}}" } }
+      ]
+    },
+    {
+      "name": "Admin Dashboard & Inventory",
+      "item": [
+        { "name": "Dashboard Stats (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/admin/dashboard" } },
+        { "name": "Update Inventory (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"stock\":25}" }, "url": "{{baseUrl}}/admin/inventory/{{productId}}" } }
+      ]
+    }
+  ]
+}
