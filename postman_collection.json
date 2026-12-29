@@ -29,7 +29,7 @@
         { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } },
         { "name": "Refresh Token", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{customerRefreshToken}}\"}" }, "url": "{{baseUrl}}/auth/refresh-token" } },
         { "name": "Get Profile", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "url": "{{baseUrl}}/auth/profile" } },
-        { "name": "Update Profile", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"John Updated\"}" }, "url": "{{baseUrl}}/auth/profile" } },
+        { "name": "Update Profile", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"John Updated\",\"email\":\"john.updated@example.com\",\"phone\":\"9876543210\"}" }, "url": "{{baseUrl}}/auth/profile" } },
         { "name": "Change Password", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"currentPassword\":\"Password123!\",\"newPassword\":\"NewPassword123!\"}" }, "url": "{{baseUrl}}/auth/change-password" } }
       ]
     },

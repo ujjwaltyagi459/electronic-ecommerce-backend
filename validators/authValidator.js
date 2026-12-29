@@ -45,7 +45,7 @@ export const validateLogin = (req, res, next) => {
 };
 
 export const validateUpdateProfile = (req, res, next) => {
-  const { name, email } = req.body;
+  const { name, email, phone } = req.body;
   const errors = [];
 
   if (name !== undefined && (typeof name !== "string" || !name.trim())) {
@@ -54,6 +54,10 @@ export const validateUpdateProfile = (req, res, next) => {
 
   if (email !== undefined && (typeof email !== "string" || !email.includes("@"))) {
     errors.push("Email must be valid.");
+  }
+
+  if (phone !== undefined && typeof phone !== "string") {
+    errors.push("Phone number must be a string.");
   }
 
   if (errors.length > 0) {
