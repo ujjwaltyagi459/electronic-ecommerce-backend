@@ -41,7 +41,11 @@ const allowedOrigins = new Set(
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.has(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.has(origin) ||
+        /^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(origin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error(`CORS policy: Origin ${origin} is not allowed`));
