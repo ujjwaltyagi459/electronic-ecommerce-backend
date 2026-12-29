@@ -202,6 +202,7 @@ export const getProfile = async (req, res) => {
       id: req.user._id,
       name: req.user.name,
       email: req.user.email,
+      phone: req.user.phone || "",
       role: req.user.role,
       isActive: req.user.isActive,
       createdAt: req.user.createdAt,
@@ -213,11 +214,12 @@ export const getProfile = async (req, res) => {
 // @route   PUT /api/v1/auth/profile
 export const updateProfile = async (req, res, next) => {
   try {
-    const { name, email } = req.body;
+    const { name, email, phone } = req.body;
     const user = await User.findById(req.user._id);
 
     if (name !== undefined) user.name = name;
     if (email !== undefined) user.email = email;
+    if (phone !== undefined) user.phone = phone;
 
     await user.save();
 
