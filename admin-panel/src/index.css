@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --em-primary: #343A40;
+  --em-primary-hover: #495057;
+  --em-secondary: #6C757D;
+  --em-light: #F7F8FA;
+  --em-light-hover: #E5E7EB;
+  --em-accent: #FFF4CC;
+  --em-white: #FFFFFF;
+  --em-bg: #F7F8FA;
+  --em-text: #343A40;
+  --em-text-muted: #6C757D;
+  --em-border: #E5E7EB;
+  --em-focus-ring: #ADB5BD;
+  --em-disabled: #D9DDE1;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--em-bg);
+    color: var(--em-text);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--em-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-brand-600:disabled,
+  .bg-brand-500:disabled {
+    background-color: var(--em-disabled);
+    color: #6C757D;
+  }
+}
+
+/* Custom sleek scrollbar for blue sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+}

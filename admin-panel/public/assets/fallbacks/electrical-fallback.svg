@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#fffbeb"/>
+  <circle cx="400" cy="240" r="95" fill="#fef3c7" stroke="#f59e0b" stroke-width="10"/>
+  <path d="M412 175l-52 72h42l-14 58 52-72h-42l14-58z" fill="#d97706"/>
+  <rect x="358" y="340" width="84" height="32" rx="8" fill="#92400e"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#92400e">ElectroMart · Electrical</text>
+  <text x="400" y="505" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#78716c">Image Preview Unavailable</text>
+</svg>

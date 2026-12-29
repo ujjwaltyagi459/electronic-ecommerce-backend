@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --em-primary: #343A40;
+  --em-primary-hover: #495057;
+  --em-secondary: #6C757D;
+  --em-light: #F7F8FA;
+  --em-light-hover: #E5E7EB;
+  --em-accent: #FFF4CC;
+  --em-white: #FFFFFF;
+  --em-bg: #F7F8FA;
+  --em-text: #343A40;
+  --em-text-muted: #6C757D;
+  --em-border: #E5E7EB;
+  --em-focus-ring: #ADB5BD;
+  --em-disabled: #D9DDE1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--em-bg);
+    color: var(--em-text);
+    overflow-x: clip;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--em-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-brand-600:disabled,
+  .bg-brand-500:disabled {
+    background-color: var(--em-disabled);
+    color: #6C757D;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .safe-bottom-bar {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .safe-bottom-pad {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

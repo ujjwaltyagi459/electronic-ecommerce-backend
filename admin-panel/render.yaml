@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: electromart-admin-panel
+    runtime: static
+    rootDir: admin-panel
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_APP_NAME
+        value: ElectroMart Admin
+      - key: VITE_API_BASE_URL
+        value: https://electronic-ecommerce-backend-45xt.onrender.com/api/v1/admin
+      - key: VITE_USE_MOCK_DATA
+        value: "false"

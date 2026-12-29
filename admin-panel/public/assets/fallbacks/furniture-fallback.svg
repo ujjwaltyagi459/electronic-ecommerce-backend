@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#f0fdf4"/>
+  <rect x="240" y="210" width="320" height="110" rx="22" fill="#065f46"/>
+  <rect x="210" y="265" width="54" height="105" rx="14" fill="#047857"/>
+  <rect x="536" y="265" width="54" height="105" rx="14" fill="#047857"/>
+  <rect x="260" y="300" width="280" height="70" rx="12" fill="#10b981"/>
+  <rect x="245" y="370" width="22" height="34" rx="5" fill="#78350f"/>
+  <rect x="533" y="370" width="22" height="34" rx="5" fill="#78350f"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#065f46">ElectroMart · Furniture</text>
+  <text x="400" y="505" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#64748b">Image Preview Unavailable</text>
+</svg>
