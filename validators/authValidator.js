@@ -1,5 +1,5 @@
 export const validateRegister = (req, res, next) => {
-  const { name, email, password } = req.body;
+  const { name, email, phone, password } = req.body;
   const errors = [];
 
   if (!name || typeof name !== "string" || !name.trim()) {
@@ -8,6 +8,10 @@ export const validateRegister = (req, res, next) => {
 
   if (!email || typeof email !== "string" || !email.includes("@")) {
     errors.push("A valid email is required.");
+  }
+
+  if (phone !== undefined && typeof phone !== "string") {
+    errors.push("Phone number must be a string.");
   }
 
   if (!password || typeof password !== "string" || password.length < 6) {

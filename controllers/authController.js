@@ -27,7 +27,7 @@ const setRefreshCookie = (res, refreshToken) => {
 // @route   POST /api/v1/auth/register
 export const register = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, phone, password } = req.body;
 
     const existingUser = await User.findOne({ email: email.toLowerCase().trim() });
     if (existingUser) {
@@ -41,6 +41,7 @@ export const register = async (req, res, next) => {
     const user = await User.create({
       name,
       email,
+      phone: phone || "",
       password,
       role: "customer",
     });
@@ -59,6 +60,7 @@ export const register = async (req, res, next) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone,
         role: user.role,
         isActive: user.isActive,
       },
@@ -110,6 +112,7 @@ export const login = async (req, res, next) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone || "",
         role: user.role,
         isActive: user.isActive,
       },
@@ -224,6 +227,7 @@ export const updateProfile = async (req, res, next) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone || "",
         role: user.role,
         isActive: user.isActive,
       },

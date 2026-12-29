@@ -24,7 +24,7 @@
     {
       "name": "Customer Auth",
       "item": [
-        { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/register" } },
+        { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"phone\":\"9876543210\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/register" } },
         { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"john@example.com\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/login" } },
         { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } },
         { "name": "Refresh Token", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{customerRefreshToken}}\"}" }, "url": "{{baseUrl}}/auth/refresh-token" } },
