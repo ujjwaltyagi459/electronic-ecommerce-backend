@@ -1,6 +1,23 @@
 import mongoose from "mongoose";
 import Coupon from "../models/Coupon.js";
 
+// @desc    Public: list active non-expired coupons for storefront UI
+// @route   GET /api/v1/coupons/public
+export const getPublicCoupons = async (req, res, next) => {
+  try {
+    const coupons = await Coupon.find({
+      isActive: true,
+      expiresAt: { $gt: new Date() },
+    })
+      .select("code discountType discountValue minOrderAmount maxDiscount expiresAt")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({ status: "ok", count: coupons.length, data: coupons });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // @desc    Admin: list all coupons
 // @route   GET /api/v1/coupons
 export const getCoupons = async (req, res, next) => {

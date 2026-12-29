@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  getPublicCoupons,
   getCoupons,
   createCoupon,
   updateCoupon,
@@ -10,6 +11,9 @@ import { protect, adminOnly } from "../middleware/authMiddleware.js";
 import { validateCoupon, validateApplyCoupon } from "../validators/couponValidator.js";
 
 const router = express.Router();
+
+// Public route for storefront UI
+router.get("/public", getPublicCoupons);
 
 router.use(protect);
 

@@ -140,7 +140,8 @@ All endpoints return JSON in a consistent envelope:
 
 ---
 
-## 9. Coupons (`/api/v1/coupons`) (5)
+## 9. Coupons (`/api/v1/coupons`) (6)
+- `GET /api/v1/coupons/public` (Public — returns active, non-expired coupons for storefront UI)
 - `POST /api/v1/coupons/apply` (Customer) — Body: `{ "code": "SAVE10", "orderAmount": 5000 }`
 - `GET /api/v1/coupons` (Admin)
 - `POST /api/v1/coupons` (Admin) — Body: `{ "code", "discountType": "percentage"|"fixed", "discountValue", "minOrderAmount", "maxDiscount", "usageLimit", "expiresAt" }`
