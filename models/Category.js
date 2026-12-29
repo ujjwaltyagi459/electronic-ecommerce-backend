@@ -14,11 +14,6 @@ const categorySchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-    description: {
-      type: String,
-      trim: true,
-      default: "",
-    },
     image: {
       type: mongoose.Schema.Types.Mixed,
       default: null,

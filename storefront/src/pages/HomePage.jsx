@@ -122,22 +122,27 @@ export default function HomePage() {
     return interleaveByCategory(pool, 8);
   }, [allProducts]);
 
-  const trendingProducts = useMemo(
-    () => [...allProducts].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4),
-    [allProducts]
-  );
-
-  const specialDeals = useMemo(() => {
-    const discounted = [...allProducts]
-      .filter((p) => Number(p.discount) > 0)
-      .sort((a, b) => b.discount - a.discount);
-    return interleaveByCategory(discounted, 8);
+  const trendingProducts = useMemo(() => {
+    const flagged = allProducts.filter((p) => p.isTrending);
+    const pool = flagged.length > 0 ? flagged : allProducts;
+    return [...pool].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4);
   }, [allProducts]);
 
-  const recommendedProducts = useMemo(
-    () => [...allProducts].sort((a, b) => b.rating - a.rating).slice(0, 4),
-    [allProducts]
-  );
+  const specialDeals = useMemo(() => {
+    const flagged = allProducts.filter((p) => p.isSpecialDeal);
+    const pool =
+      flagged.length > 0
+        ? flagged
+        : allProducts.filter((p) => Number(p.discount) > 0);
+    const sorted = [...pool].sort((a, b) => b.discount - a.discount);
+    return interleaveByCategory(sorted, 8);
+  }, [allProducts]);
+
+  const recommendedProducts = useMemo(() => {
+    const flagged = allProducts.filter((p) => p.isRecommended);
+    const pool = flagged.length > 0 ? flagged : allProducts;
+    return [...pool].sort((a, b) => b.rating - a.rating).slice(0, 4);
+  }, [allProducts]);
 
   const recentlyViewedProducts = useMemo(
     () =>

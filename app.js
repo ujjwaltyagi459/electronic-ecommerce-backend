@@ -16,6 +16,9 @@ import reviewRoutes from "./routes/reviewRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import adminAuthRoutes from "./routes/adminAuthRoutes.js";
+import teamRoutes from "./routes/teamRoutes.js";
+import bannerRoutes from "./routes/bannerRoutes.js";
+import contactRoutes from "./routes/contactRoutes.js";
 
 const app = express();
 
@@ -100,6 +103,9 @@ app.use("/api/v1/reviews", reviewRoutes);
 app.use("/api/v1/payments", paymentRoutes);
 app.use("/api/v1/admin/auth", adminAuthRoutes);
 app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1/teams", teamRoutes);
+app.use("/api/v1/banners", bannerRoutes);
+app.use("/api/v1/contacts", contactRoutes);
 
 // 404 handler
 app.use((req, res) => {
@@ -114,7 +120,9 @@ app.use((err, req, res, next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message || "Internal Server Error";
 
-  if (err.name === "CastError") {
+  if (err.name === "MulterError") {
+    statusCode = 400;
+  } else if (err.name === "CastError") {
     statusCode = 400;
     message = `Invalid ${err.path}: ${err.value}`;
   } else if (err.name === "ValidationError") {

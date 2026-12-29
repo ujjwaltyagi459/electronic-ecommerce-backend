@@ -18,7 +18,6 @@ export const normalizeAdminCategory = (cat) => {
     id: cat._id || cat.id,
     slug: cat.slug || String(cat.name || '').toLowerCase().replace(/\s+/g, '-'),
     name: cat.name || '',
-    description: cat.description || '',
     image: imageUrl,
     customFields: Array.isArray(cat.customFields) ? cat.customFields : [],
     status: cat.isActive === false ? 'Inactive' : 'Active',
@@ -27,12 +26,11 @@ export const normalizeAdminCategory = (cat) => {
   };
 };
 
-export const buildCategoryPayload = ({ name, description = '', customFields = [], isActive = true, imageFile = null }) => {
+export const buildCategoryPayload = ({ name, customFields = [], isActive = true, imageFile = null }) => {
   const safeFields = Array.isArray(customFields) ? customFields : [];
   if (imageFile) {
     const fd = new FormData();
     if (name !== undefined) fd.append('name', String(name).trim());
-    if (description !== undefined) fd.append('description', String(description).trim());
     fd.append('isActive', String(Boolean(isActive)));
     fd.append('customFields', JSON.stringify(safeFields));
     fd.append('image', imageFile);
@@ -40,7 +38,6 @@ export const buildCategoryPayload = ({ name, description = '', customFields = []
   }
   return {
     name: String(name || '').trim(),
-    description: String(description || '').trim(),
     isActive: Boolean(isActive),
     customFields: safeFields,
   };
@@ -58,6 +55,10 @@ export const buildProductMultipart = (product, imageFiles = []) => {
   fd.append('stock', String(base.stock));
   fd.append('status', base.status);
   fd.append('isFeatured', String(Boolean(base.isFeatured)));
+  fd.append('isTrending', String(Boolean(base.isTrending)));
+  fd.append('isBestSeller', String(Boolean(base.isBestSeller)));
+  fd.append('isSpecialDeal', String(Boolean(base.isSpecialDeal)));
+  fd.append('isRecommended', String(Boolean(base.isRecommended)));
   fd.append('attributes', JSON.stringify(base.attributes || {}));
   Array.from(imageFiles || []).forEach((file) => {
     fd.append('images', file);
@@ -135,6 +136,10 @@ export const normalizeAdminProduct = (p) => {
     stock,
     status: stock <= 0 ? 'Out of Stock' : p.status === 'inactive' ? 'Inactive' : 'Active',
     isFeatured: Boolean(p.isFeatured),
+    isTrending: Boolean(p.isTrending),
+    isBestSeller: Boolean(p.isBestSeller),
+    isSpecialDeal: Boolean(p.isSpecialDeal),
+    isRecommended: Boolean(p.isRecommended),
     sold: Number(p.salesCount ?? p.sold ?? 0),
     slug: p.slug || '',
     images: Array.isArray(p.images)
@@ -184,6 +189,10 @@ export const toBackendProductPayload = (product) => {
     stock: Number(product.stock ?? 0),
     status: String(product.status || 'active').toLowerCase() === 'inactive' ? 'inactive' : 'active',
     isFeatured: Boolean(product.isFeatured),
+    isTrending: Boolean(product.isTrending),
+    isBestSeller: Boolean(product.isBestSeller),
+    isSpecialDeal: Boolean(product.isSpecialDeal),
+    isRecommended: Boolean(product.isRecommended),
     attributes: cleanAttrs,
   };
 };

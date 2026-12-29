@@ -92,7 +92,7 @@ export const getCategoryFields = async (req, res, next) => {
 // @route   POST /api/v1/categories
 export const createCategory = async (req, res, next) => {
   try {
-    const { name, description, isActive, customFields } = req.body;
+    const { name, isActive, customFields } = req.body;
     const existing = await Category.findOne({ name: new RegExp(`^${name.trim()}$`, "i") });
 
     if (existing) {
@@ -113,7 +113,7 @@ export const createCategory = async (req, res, next) => {
       image = await uploadBufferToCloudinary(req.file.buffer, "ecommerce/categories");
     }
 
-    const category = await Category.create({ name, description, isActive, image, customFields });
+    const category = await Category.create({ name, isActive, image, customFields });
     res.status(201).json({
       status: "ok",
       data: category,
@@ -137,9 +137,8 @@ export const updateCategory = async (req, res, next) => {
       return res.status(404).json({ status: "error", message: "Category not found" });
     }
 
-    const { name, description, isActive, customFields } = req.body;
+    const { name, isActive, customFields } = req.body;
     if (name !== undefined) category.name = name;
-    if (description !== undefined) category.description = description;
     if (isActive !== undefined) category.isActive = isActive;
     if (customFields !== undefined) category.customFields = customFields;
 

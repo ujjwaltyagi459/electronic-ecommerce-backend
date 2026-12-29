@@ -50,6 +50,10 @@ const EMPTY_FORM = {
   stock: '',
   sku: '',
   status: 'Active',
+  isTrending: false,
+  isBestSeller: false,
+  isSpecialDeal: false,
+  isRecommended: false,
   images: [],
   specs: buildEmptySpecs('electronics'),
 };
@@ -756,6 +760,31 @@ export default function ProductsPage() {
                 <option value="Out of Stock">Out of Stock</option>
                 <option value="Draft">Draft</option>
               </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="text-xs font-semibold text-slate-600">Storefront Placement (Optional)</label>
+              <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {[
+                  { key: 'isTrending', label: 'Trending Product' },
+                  { key: 'isBestSeller', label: 'Best Seller' },
+                  { key: 'isSpecialDeal', label: 'Special Deals' },
+                  { key: 'isRecommended', label: 'Recommended For You' },
+                ].map((opt) => (
+                  <label
+                    key={opt.key}
+                    className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={Boolean(form[opt.key])}
+                      onChange={(e) => setForm({ ...form, [opt.key]: e.target.checked })}
+                      className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                    />
+                    <span>{opt.label}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             <div className="sm:col-span-2">

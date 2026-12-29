@@ -261,4 +261,107 @@ describe("End-to-End Ecommerce Integration Flow", () => {
     assert.equal(invRes.status, 200);
     assert.equal((await invRes.json()).data.stock, 10);
   });
+
+  it("7. Admin creates team member with image, updates without image, and replaces image", async () => {
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      "base64"
+    );
+
+    const createForm = new FormData();
+    createForm.append("name", "E2E Member");
+    createForm.append("designation", "Engineer");
+    createForm.append("image", new Blob([png], { type: "image/png" }), "m1.png");
+
+    const createRes = await fetch(`${baseUrl}/teams`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: createForm,
+    });
+    assert.equal(createRes.status, 201);
+    const created = (await createRes.json()).data;
+    assert.ok(created.image?.url);
+    const firstPublicId = created.image.publicId;
+
+    const updateNoImgRes = await fetch(`${baseUrl}/teams/${created._id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${adminToken}`,
+      },
+      body: JSON.stringify({ designation: "Senior Engineer" }),
+    });
+    assert.equal(updateNoImgRes.status, 200);
+    const updatedNoImg = (await updateNoImgRes.json()).data;
+    assert.equal(updatedNoImg.designation, "Senior Engineer");
+    assert.equal(updatedNoImg.image.publicId, firstPublicId);
+
+    const updateImgForm = new FormData();
+    updateImgForm.append("name", "E2E Member Updated");
+    updateImgForm.append("image", new Blob([png], { type: "image/png" }), "m2.png");
+
+    const updateImgRes = await fetch(`${baseUrl}/teams/${created._id}`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: updateImgForm,
+    });
+    assert.equal(updateImgRes.status, 200);
+    const updatedImg = (await updateImgRes.json()).data;
+    assert.equal(updatedImg.name, "E2E Member Updated");
+    assert.notEqual(updatedImg.image.publicId, firstPublicId);
+
+    const delRes = await fetch(`${baseUrl}/teams/${created._id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    assert.equal(delRes.status, 200);
+  });
+
+  it("8. Admin creates banner with image, lists public/admin, updates, and deletes", async () => {
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      "base64"
+    );
+
+    const createForm = new FormData();
+    createForm.append("displayOrder", "1");
+    createForm.append("isActive", "true");
+    createForm.append("image", new Blob([png], { type: "image/png" }), "b1.png");
+
+    const createRes = await fetch(`${baseUrl}/banners`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: createForm,
+    });
+    assert.equal(createRes.status, 201);
+    const created = (await createRes.json()).data;
+    assert.ok(created.image?.url);
+
+    const pubRes = await fetch(`${baseUrl}/banners`);
+    assert.equal(pubRes.status, 200);
+    const pubData = await pubRes.json();
+    assert.ok(pubData.data.some((b) => b._id === created._id));
+
+    const adminListRes = await fetch(`${baseUrl}/banners/admin/all`, {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    assert.equal(adminListRes.status, 200);
+
+    const updateRes = await fetch(`${baseUrl}/banners/${created._id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${adminToken}`,
+      },
+      body: JSON.stringify({ displayOrder: 2 }),
+    });
+    assert.equal(updateRes.status, 200);
+    assert.equal((await updateRes.json()).data.displayOrder, 2);
+
+    const delRes = await fetch(`${baseUrl}/banners/${created._id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    assert.equal(delRes.status, 200);
+  });
 });

@@ -179,3 +179,21 @@ All endpoints return JSON in a consistent envelope:
 ## 13. Admin Dashboard & Inventory (`/api/v1/admin`) (2) — Protected (Admin)
 - `GET /api/v1/admin/dashboard` — Optional `?lowStockThreshold=10`
 - `PUT /api/v1/admin/inventory/:productId` — Body: `{ "stock": 50 }` or `{ "adjustment": -5 }`
+
+---
+
+## 14. Teams (`/api/v1/teams`) (5)
+- `GET /api/v1/teams` (Public — returns active team members)
+- `GET /api/v1/teams/admin/all` (Admin — returns all team members)
+- `POST /api/v1/teams` (Admin — `multipart/form-data` with `name`, `designation`, optional `image` file, optional `isActive`)
+- `PUT /api/v1/teams/:id` (Admin — `multipart/form-data` or JSON)
+- `DELETE /api/v1/teams/:id` (Admin)
+
+---
+
+## 15. Hero Banners (`/api/v1/banners`) (5)
+- `GET /api/v1/banners` (Public — returns active banners sorted by `displayOrder`)
+- `GET /api/v1/banners/admin/all` (Admin — returns all banners)
+- `POST /api/v1/banners` (Admin — `multipart/form-data` with `image` file, `displayOrder`, `isActive`)
+- `PUT /api/v1/banners/:id` (Admin — `multipart/form-data` or JSON with `image`, `displayOrder`, `isActive`; replaces Cloudinary image if new `image` file is provided)
+- `DELETE /api/v1/banners/:id` (Admin — deletes banner and Cloudinary image)

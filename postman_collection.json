@@ -49,7 +49,7 @@
         { "name": "Get Category", "request": { "method": "GET", "url": "{{baseUrl}}/categories/{{categoryId}}" } },
         { "name": "Get Category Custom Fields", "request": { "method": "GET", "url": "{{baseUrl}}/categories/{{categoryId}}/fields" } },
         { "name": "Create Category (Admin - Multipart)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "body": { "mode": "formdata", "formdata": [{ "key": "name", "value": "Electronics", "type": "text" }, { "key": "customFields", "value": "[{\"name\":\"brand\",\"label\":\"Brand\",\"type\":\"text\"}]", "type": "text" }, { "key": "image", "type": "file", "src": [] }] }, "url": "{{baseUrl}}/categories" } },
-        { "name": "Update Category (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"description\":\"Updated\"}" }, "url": "{{baseUrl}}/categories/{{categoryId}}" } },
+        { "name": "Update Category (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Updated Electronics\"}" }, "url": "{{baseUrl}}/categories/{{categoryId}}" } },
         { "name": "Delete Category (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/categories/{{categoryId}}" } }
       ]
     },
@@ -136,6 +136,26 @@
       "item": [
         { "name": "Dashboard Stats (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/admin/dashboard" } },
         { "name": "Update Inventory (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"stock\":25}" }, "url": "{{baseUrl}}/admin/inventory/{{productId}}" } }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        { "name": "List Active Team Members", "request": { "method": "GET", "url": "{{baseUrl}}/teams" } },
+        { "name": "List All Team Members (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/teams/admin/all" } },
+        { "name": "Create Team Member (Admin - Multipart)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "body": { "mode": "formdata", "formdata": [{ "key": "name", "value": "Jane Doe", "type": "text" }, { "key": "designation", "value": "CEO", "type": "text" }, { "key": "image", "type": "file", "src": [] }] }, "url": "{{baseUrl}}/teams" } },
+        { "name": "Update Team Member (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"designation\":\"CTO\"}" }, "url": "{{baseUrl}}/teams/{{teamId}}" } },
+        { "name": "Delete Team Member (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/teams/{{teamId}}" } }
+      ]
+    },
+    {
+      "name": "Banners",
+      "item": [
+        { "name": "List Active Banners", "request": { "method": "GET", "url": "{{baseUrl}}/banners" } },
+        { "name": "List All Banners (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/banners/admin/all" } },
+        { "name": "Create Banner (Admin - Multipart)", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "body": { "mode": "formdata", "formdata": [{ "key": "displayOrder", "value": "1", "type": "text" }, { "key": "isActive", "value": "true", "type": "text" }, { "key": "image", "type": "file", "src": [] }] }, "url": "{{baseUrl}}/banners" } },
+        { "name": "Update Banner (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"displayOrder\":2,\"isActive\":true}" }, "url": "{{baseUrl}}/banners/{{bannerId}}" } },
+        { "name": "Delete Banner (Admin)", "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/banners/{{bannerId}}" } }
       ]
     }
   ]

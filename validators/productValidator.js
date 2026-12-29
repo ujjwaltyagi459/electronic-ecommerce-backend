@@ -13,9 +13,11 @@ export const validateProduct = (req, res, next) => {
     }
   }
 
-  if (typeof req.body.isFeatured === "string") {
-    if (req.body.isFeatured === "true") req.body.isFeatured = true;
-    else if (req.body.isFeatured === "false") req.body.isFeatured = false;
+  for (const boolField of ["isFeatured", "isTrending", "isBestSeller", "isSpecialDeal", "isRecommended"]) {
+    if (typeof req.body[boolField] === "string") {
+      if (req.body[boolField] === "true") req.body[boolField] = true;
+      else if (req.body[boolField] === "false") req.body[boolField] = false;
+    }
   }
 
   for (const jsonField of ["attributes", "images"]) {

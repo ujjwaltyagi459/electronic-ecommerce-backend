@@ -59,6 +59,22 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    isTrending: {
+      type: Boolean,
+      default: false,
+    },
+    isBestSeller: {
+      type: Boolean,
+      default: false,
+    },
+    isSpecialDeal: {
+      type: Boolean,
+      default: false,
+    },
+    isRecommended: {
+      type: Boolean,
+      default: false,
+    },
     salesCount: {
       type: Number,
       default: 0,

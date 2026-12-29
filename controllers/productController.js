@@ -66,6 +66,18 @@ export const getProducts = async (req, res, next) => {
     if (req.query.featured === "true") {
       filter.isFeatured = true;
     }
+    if (req.query.trending === "true") {
+      filter.isTrending = true;
+    }
+    if (req.query.bestSeller === "true") {
+      filter.isBestSeller = true;
+    }
+    if (req.query.specialDeal === "true") {
+      filter.isSpecialDeal = true;
+    }
+    if (req.query.recommended === "true") {
+      filter.isRecommended = true;
+    }
 
     // Sorting
     let sortBy = "-createdAt";
@@ -174,6 +186,10 @@ export const createProduct = async (req, res, next) => {
       stock,
       status,
       isFeatured: req.body.isFeatured,
+      isTrending: req.body.isTrending,
+      isBestSeller: req.body.isBestSeller,
+      isSpecialDeal: req.body.isSpecialDeal,
+      isRecommended: req.body.isRecommended,
       attributes: attributes || {},
     });
 
@@ -212,6 +228,11 @@ export const updateProduct = async (req, res, next) => {
       "SKU",
       "stock",
       "status",
+      "isFeatured",
+      "isTrending",
+      "isBestSeller",
+      "isSpecialDeal",
+      "isRecommended",
       "attributes",
     ];
 
