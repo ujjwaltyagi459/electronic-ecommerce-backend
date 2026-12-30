@@ -42,6 +42,7 @@ export const validateProduct = (req, res, next) => {
     name,
     description,
     category,
+    subcategory,
     price,
     salePrice,
     images,
@@ -70,6 +71,15 @@ export const validateProduct = (req, res, next) => {
     errors.push("Product category is required.");
   } else if (category !== undefined && !mongoose.Types.ObjectId.isValid(category)) {
     errors.push("Category must be a valid ObjectId.");
+  }
+
+  if (
+    subcategory !== undefined &&
+    subcategory !== null &&
+    subcategory !== "" &&
+    !mongoose.Types.ObjectId.isValid(subcategory)
+  ) {
+    errors.push("Subcategory must be a valid ObjectId.");
   }
 
   if (isCreate && (price === undefined || typeof price !== "number" || price < 0)) {

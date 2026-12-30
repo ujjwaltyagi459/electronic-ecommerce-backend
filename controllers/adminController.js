@@ -90,3 +90,39 @@ export const updateProductInventory = async (req, res, next) => {
     next(error);
   }
 };
+
+// @desc    Admin: list all registered customers with pagination
+// @route   GET /api/v1/admin/customers
+export const getAllCustomers = async (req, res, next) => {
+  try {
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 20));
+    const skip = (page - 1) * limit;
+
+    const filter = { role: "customer" };
+    if (req.query.search && req.query.search.trim()) {
+      const regex = new RegExp(req.query.search.trim(), "i");
+      filter.$or = [{ name: regex }, { email: regex }, { phone: regex }];
+    }
+
+    const [customers, total] = await Promise.all([
+      User.find(filter)
+        .select("name email phone isActive createdAt")
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit),
+      User.countDocuments(filter),
+    ]);
+
+    res.status(200).json({
+      status: "ok",
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      data: customers,
+    });
+  } catch (error) {
+    next(error);
+  }
+};

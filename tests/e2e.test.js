@@ -364,4 +364,45 @@ describe("End-to-End Ecommerce Integration Flow", () => {
     });
     assert.equal(delRes.status, 200);
   });
+
+  it("9. Admin creates subcategory, links product, and filters products by subcategory", async () => {
+    const subRes = await fetch(`${baseUrl}/subcategories`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${adminToken}`,
+      },
+      body: JSON.stringify({
+        name: `E2E_Sub_${Date.now()}`,
+        parentCategory: categoryId,
+      }),
+    });
+    assert.equal(subRes.status, 201);
+    const subData = (await subRes.json()).data;
+
+    const byCatRes = await fetch(`${baseUrl}/subcategories/category/${categoryId}`);
+    assert.equal(byCatRes.status, 200);
+    assert.ok((await byCatRes.json()).data.some((s) => s._id === subData._id));
+
+    const prodUpdateRes = await fetch(`${baseUrl}/products/${productId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${adminToken}`,
+      },
+      body: JSON.stringify({ subcategory: subData._id }),
+    });
+    assert.equal(prodUpdateRes.status, 200);
+
+    const filterRes = await fetch(`${baseUrl}/products?subcategory=${subData._id}`);
+    assert.equal(filterRes.status, 200);
+    const filterData = await filterRes.json();
+    assert.ok(filterData.data.some((p) => p._id === productId));
+
+    const delSubRes = await fetch(`${baseUrl}/subcategories/${subData._id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    assert.equal(delSubRes.status, 200);
+  });
 });

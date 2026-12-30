@@ -198,3 +198,12 @@ All endpoints return JSON in a consistent envelope:
 - `POST /api/v1/banners` (Admin — `multipart/form-data` with `image` file, `displayOrder`, `isActive`)
 - `PUT /api/v1/banners/:id` (Admin — `multipart/form-data` or JSON with `image`, `displayOrder`, `isActive`; replaces Cloudinary image if new `image` file is provided)
 - `DELETE /api/v1/banners/:id` (Admin — deletes banner and Cloudinary image)
+
+---
+
+## 16. Subcategories (`/api/v1/subcategories`) (5)
+- `GET /api/v1/subcategories` (Public — list subcategories, optional `?category=<id>&isActive=true`)
+- `GET /api/v1/subcategories/category/:categoryId` (Public — active subcategories for a parent category)
+- `POST /api/v1/subcategories` (Admin — `multipart/form-data` with `name`, `parentCategory`, optional `image` file, optional `isActive`)
+- `PUT /api/v1/subcategories/:id` (Admin — `multipart/form-data` or JSON)
+- `DELETE /api/v1/subcategories/:id` (Admin — deletes subcategory and Cloudinary image)

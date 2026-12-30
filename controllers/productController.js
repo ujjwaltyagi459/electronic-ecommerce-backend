@@ -79,6 +79,13 @@ export const getProducts = async (req, res, next) => {
       filter.isRecommended = true;
     }
 
+    if (req.query.subcategory) {
+      const subParam = req.query.subcategory.trim();
+      if (mongoose.Types.ObjectId.isValid(subParam)) {
+        filter.subcategory = subParam;
+      }
+    }
+
     // Sorting
     let sortBy = "-createdAt";
     if (req.query.sort === "latest") {
@@ -92,6 +99,7 @@ export const getProducts = async (req, res, next) => {
     const [products, total] = await Promise.all([
       Product.find(filter)
         .populate("category", "name slug")
+        .populate("subcategory", "name slug")
         .sort(sortBy)
         .skip(skip)
         .limit(limit),
@@ -120,7 +128,9 @@ export const getProductById = async (req, res, next) => {
       return res.status(400).json({ status: "error", message: "Invalid product ID" });
     }
 
-    const product = await Product.findOne({ _id: id, status: "active" }).populate("category", "name slug");
+    const product = await Product.findOne({ _id: id, status: "active" })
+      .populate("category", "name slug")
+      .populate("subcategory", "name slug");
     if (!product) {
       return res.status(404).json({ status: "error", message: "Product not found" });
     }
@@ -179,6 +189,7 @@ export const createProduct = async (req, res, next) => {
       name,
       description,
       category,
+      subcategory: req.body.subcategory || null,
       price,
       salePrice,
       images: productImages,
@@ -194,6 +205,7 @@ export const createProduct = async (req, res, next) => {
     });
 
     await product.populate("category", "name slug");
+    await product.populate("subcategory", "name slug");
 
     res.status(201).json({
       status: "ok",
@@ -222,6 +234,7 @@ export const updateProduct = async (req, res, next) => {
       "name",
       "description",
       "category",
+      "subcategory",
       "price",
       "salePrice",
       "images",
@@ -264,6 +277,7 @@ export const updateProduct = async (req, res, next) => {
 
     await product.save();
     await product.populate("category", "name slug");
+    await product.populate("subcategory", "name slug");
 
     res.status(200).json({
       status: "ok",

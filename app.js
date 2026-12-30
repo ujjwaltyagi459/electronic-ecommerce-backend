@@ -19,6 +19,7 @@ import adminAuthRoutes from "./routes/adminAuthRoutes.js";
 import teamRoutes from "./routes/teamRoutes.js";
 import bannerRoutes from "./routes/bannerRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
+import subcategoryRoutes from "./routes/subcategoryRoutes.js";
 
 const app = express();
 
@@ -106,6 +107,7 @@ app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/teams", teamRoutes);
 app.use("/api/v1/banners", bannerRoutes);
 app.use("/api/v1/contacts", contactRoutes);
+app.use("/api/v1/subcategories", subcategoryRoutes);
 
 // 404 handler
 app.use((req, res) => {

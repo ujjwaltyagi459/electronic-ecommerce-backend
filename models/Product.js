@@ -23,6 +23,11 @@ const productSchema = new mongoose.Schema(
       ref: "Category",
       required: [true, "Product category is required"],
     },
+    subcategory: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Subcategory",
+      default: null,
+    },
     price: {
       type: Number,
       required: [true, "Product price is required"],
