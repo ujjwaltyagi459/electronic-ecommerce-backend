@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import Product from "../models/Product.js";
 import Category from "../models/Category.js";
+import Subcategory from "../models/Subcategory.js";
 import {
   isCloudinaryConfigured,
   uploadBufferToCloudinary,
@@ -252,6 +253,19 @@ export const updateProduct = async (req, res, next) => {
     for (const field of updatableFields) {
       if (req.body[field] !== undefined) {
         product[field] = req.body[field];
+      }
+    }
+
+    if (!product.subcategory) {
+      const subName = product.attributes?.Subcategory || product.attributes?.subcategory;
+      if (typeof subName === "string" && subName.trim()) {
+        const matchedSub = await Subcategory.findOne({
+          parentCategory: product.category,
+          name: new RegExp(`^${subName.trim()}$`, "i"),
+        });
+        if (matchedSub) {
+          product.subcategory = matchedSub._id;
+        }
       }
     }
 

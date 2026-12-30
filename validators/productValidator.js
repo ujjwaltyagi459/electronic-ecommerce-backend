@@ -73,10 +73,15 @@ export const validateProduct = (req, res, next) => {
     errors.push("Category must be a valid ObjectId.");
   }
 
+  if (req.body.subcategory === "" || req.body.subcategory === "null") {
+    req.body.subcategory = null;
+  }
+
   if (
     subcategory !== undefined &&
     subcategory !== null &&
     subcategory !== "" &&
+    subcategory !== "null" &&
     !mongoose.Types.ObjectId.isValid(subcategory)
   ) {
     errors.push("Subcategory must be a valid ObjectId.");
