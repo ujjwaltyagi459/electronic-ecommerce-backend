@@ -177,8 +177,10 @@ All endpoints return JSON in a consistent envelope:
 
 ---
 
-## 13. Admin Dashboard & Inventory (`/api/v1/admin`) (2) — Protected (Admin)
+## 13. Admin Dashboard, Customers & Inventory (`/api/v1/admin`) (4) — Protected (Admin)
 - `GET /api/v1/admin/dashboard` — Optional `?lowStockThreshold=10`
+- `GET /api/v1/admin/customers` — Optional `?page=1&limit=20&search=...`
+- `PUT /api/v1/admin/customers/:id/status` — Body: `{ "isActive": false }` (block) or `{ "isActive": true }` (activate)
 - `PUT /api/v1/admin/inventory/:productId` — Body: `{ "stock": 50 }` or `{ "adjustment": -5 }`
 
 ---

@@ -136,6 +136,8 @@
       "name": "Admin Dashboard & Inventory",
       "item": [
         { "name": "Dashboard Stats (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/admin/dashboard" } },
+        { "name": "List Customers (Admin)", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "url": "{{baseUrl}}/admin/customers?page=1&limit=20" } },
+        { "name": "Block/Activate Customer (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"isActive\":false}" }, "url": "{{baseUrl}}/admin/customers/{{customerId}}/status" } },
         { "name": "Update Inventory (Admin)", "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}" }] }, "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"stock\":25}" }, "url": "{{baseUrl}}/admin/inventory/{{productId}}" } }
       ]
     },

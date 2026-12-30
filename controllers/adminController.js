@@ -126,3 +126,38 @@ export const getAllCustomers = async (req, res, next) => {
     next(error);
   }
 };
+
+// @desc    Admin: block or activate a customer
+// @route   PUT /api/v1/admin/customers/:id/status
+export const updateCustomerStatus = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { isActive } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ status: "error", message: "Invalid customer ID" });
+    }
+
+    if (typeof isActive !== "boolean") {
+      return res.status(400).json({ status: "error", message: "isActive must be a boolean" });
+    }
+
+    const customer = await User.findOneAndUpdate(
+      { _id: id, role: "customer" },
+      { isActive },
+      { new: true }
+    ).select("name email phone isActive createdAt");
+
+    if (!customer) {
+      return res.status(404).json({ status: "error", message: "Customer not found" });
+    }
+
+    res.status(200).json({
+      status: "ok",
+      message: isActive ? "Customer activated" : "Customer blocked",
+      data: customer,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
